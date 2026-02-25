@@ -1,0 +1,14 @@
+name: Telegram Auto Poster
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'  # প্রতি ৪ ঘণ্টা পর পর অটোমেটিক চলবে
+  workflow_dispatch:      # ম্যানুয়ালি চালানোর অপশন
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Sync Script
+        run: |
+          curl -s "https://cardrt.site/sync.php?key=sync_99_vault"
